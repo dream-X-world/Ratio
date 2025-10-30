@@ -1,0 +1,36 @@
+<div class="box">
+  <label for="inputRatio">نسبت طلا/نقره را وارد کن:</label><br>
+  <input type="number" id="inputRatio" value="82" style="margin:10px; padding:5px; width:80px;">
+  <button class="btn" onclick="updateRatio()">تحلیل کن</button>
+
+  <div class="ratio" id="ratio">نسبت: 82</div>
+  <div class="status" id="status">🟡 تعادل | موقعیت جفتی امن</div>
+  <div id="suggestion">🔁 معامله پیشنهادی:  
+    <br>۱ مینی‌لات طلا بفروش  
+    <br>۱.۷ مینی‌لات نقره بخر
+  </div>
+  <button class="btn" onclick="alert('تصمیم اجرا شد!')">انجام بده!</button>
+</div>
+
+<script>
+  function updateRatio() {
+    const ratio = parseFloat(document.getElementById("inputRatio").value);
+    document.getElementById("ratio").innerText = "نسبت: " + ratio;
+    const statusEl = document.getElementById("status");
+    const suggestionEl = document.getElementById("suggestion");
+
+    if (ratio > 85) {
+      statusEl.innerHTML = "🔴 طلا قوی‌تره | مراقب باش";
+      statusEl.className = "status red";
+      suggestionEl.innerHTML = "🔁 معامله پیشنهادی:<br>۱.۲ مینی‌لات طلا بخر<br>۱ مینی‌لات نقره بفروش";
+    } else if (ratio < 70) {
+      statusEl.innerHTML = "🟢 نقره قوی‌تره | فرصت خرید نقره";
+      statusEl.className = "status green";
+      suggestionEl.innerHTML = "🔁 معامله پیشنهادی:<br>۱ مینی‌لات طلا بفروش<br>۱.۷ مینی‌لات نقره بخر";
+    } else {
+      statusEl.innerHTML = "🟡 تعادل | موقعیت جفتی امن";
+      statusEl.className = "status yellow";
+      suggestionEl.innerHTML = "🔁 معامله پیشنهادی:<br>۱ مینی‌لات طلا بفروش<br>۱.۷ مینی‌لات نقره بخر";
+    }
+  }
+</script>
